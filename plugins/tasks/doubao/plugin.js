@@ -18,6 +18,15 @@ const VIDEO_MODELS = {
   "dreamina-seedance-2-0-mini": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
   "dreamina-seedance-2-5": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
   "dreamina-seedance-2-5-flash": { resolutions: ["480p", "720p"], maxDuration: 30, videoInput: true },
+  // @deprecated 兼容老系列模型ID
+  "doubao-seedance-2-0-e": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "doubao-seedance-2-0-p": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "doubao-seedance-2-5-e": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+  "doubao-seedance-2-5-p": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+  "dreamina-seedance-2-0-e": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "dreamina-seedance-2-0-p": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "dreamina-seedance-2-5-e": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+  "dreamina-seedance-2-5-p": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
 };
 // Every Ark resolution tier; an endpoint ID reached through channel mapping
 // without a declared profile keeps them all and the longest Seedance duration.
@@ -521,6 +530,8 @@ function estimateTokens(seconds, resolution) {
 function videoInputRatio(model, resolution, content) {
   const video = hasVideo(content);
   const res = trimmed(resolution).toLowerCase();
+  // @deprecated 老系统兼容模型ID处理
+  model = model.replace(/-([ep])$/, '');
   // 国内
   if (model === "doubao-seedance-2-5") {
     if (res === "1080p") return video ? 46 / 70 : 77 / 70;
