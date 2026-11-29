@@ -6,14 +6,18 @@
 // generate_audio defaults to true). Seedance 1.0 lite is no longer listed and
 // keeps the 1.0 pro tiers.
 const VIDEO_MODELS = {
-  "doubao-seedance-1-0-pro-250528": { resolutions: ["480p", "720p", "1080p"], maxDuration: 12 },
-  "doubao-seedance-1-0-lite-t2v": { resolutions: ["480p", "720p", "1080p"], maxDuration: 12 },
-  "doubao-seedance-1-0-lite-i2v": { resolutions: ["480p", "720p", "1080p"], maxDuration: 12 },
-  "doubao-seedance-1-5-pro-251215": { resolutions: ["480p", "720p", "1080p"], maxDuration: 12, audio: true },
-  "doubao-seedance-2-0-260128": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
-  "doubao-seedance-2-0-fast-260128": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
-  "doubao-seedance-2-0-mini-260615": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
-  "doubao-seedance-2-5-260628": { resolutions: ["480p", "720p", "1080p"], maxDuration: 30, videoInput: true },
+  // 国内
+  "doubao-seedance-2-0": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "doubao-seedance-2-0-fast": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
+  "doubao-seedance-2-0-mini": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
+  "doubao-seedance-2-5": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+  "doubao-seedance-2-5-flash": { resolutions: ["480p", "720p"], maxDuration: 30, videoInput: true },
+  // 海外
+  "dreamina-seedance-2-0": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 15, videoInput: true },
+  "dreamina-seedance-2-0-fast": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
+  "dreamina-seedance-2-0-mini": { resolutions: ["480p", "720p"], maxDuration: 15, videoInput: true },
+  "dreamina-seedance-2-5": { resolutions: ["480p", "720p", "1080p", "4k"], maxDuration: 30, videoInput: true },
+  "dreamina-seedance-2-5-flash": { resolutions: ["480p", "720p"], maxDuration: 30, videoInput: true },
 };
 // Every Ark resolution tier; an endpoint ID reached through channel mapping
 // without a declared profile keeps them all and the longest Seedance duration.
@@ -29,7 +33,7 @@ const DEFAULT_VIDEO_PROFILE = { resolutions: SEEDANCE_RESOLUTIONS, maxDuration: 
 // layerImages is the ceiling of layer_decomposition_options.max_images and
 // replaces MAX_IMAGE_OUTPUTS for the model.
 const IMAGE_MODELS = {
-  "doubao-seedream-5-5-261028": {
+  "doubao-seedream-5-5": {
     presets: ["1K", "1.5K", "2K"],
     minPixels: 921600,
     maxPixels: 4624220,
@@ -43,7 +47,7 @@ const IMAGE_MODELS = {
     rgba: true,
     layerImages: 100,
   },
-  "doubao-seedream-5-0-pro-260628": {
+  "doubao-seedream-5-0-pro": {
     presets: ["1K", "1.5K", "2K"],
     minPixels: 921600,
     maxPixels: 4624220,
@@ -55,7 +59,7 @@ const IMAGE_MODELS = {
     tools: false,
     fastPromptMode: true,
   },
-  "doubao-seedream-5-0-flash-260915": {
+  "doubao-seedream-5-0-flash": {
     presets: ["1K", "1.5K", "2K"],
     minPixels: 921600,
     maxPixels: 4624220,
@@ -67,7 +71,7 @@ const IMAGE_MODELS = {
     tools: false,
     fastPromptMode: false,
   },
-  "doubao-seedream-5-0-lite-260128": {
+  "doubao-seedream-5-0-lite": {
     presets: ["2K", "3K", "4K"],
     minPixels: 3686400,
     maxPixels: 16777216,
@@ -79,7 +83,7 @@ const IMAGE_MODELS = {
     tools: true,
     fastPromptMode: false,
   },
-  "doubao-seedream-5-0-260128": {
+  "doubao-seedream-5-0": {
     presets: ["2K", "3K", "4K"],
     minPixels: 3686400,
     maxPixels: 16777216,
@@ -91,7 +95,7 @@ const IMAGE_MODELS = {
     tools: true,
     fastPromptMode: false,
   },
-  "doubao-seedream-4-5-251128": {
+  "doubao-seedream-4-5": {
     presets: ["2K", "4K"],
     minPixels: 3686400,
     maxPixels: 16777216,
@@ -103,7 +107,7 @@ const IMAGE_MODELS = {
     tools: false,
     fastPromptMode: false,
   },
-  "doubao-seedream-4-0-250828": {
+  "doubao-seedream-4-0": {
     presets: ["1K", "2K", "4K"],
     minPixels: 921600,
     maxPixels: 16777216,
@@ -114,6 +118,57 @@ const IMAGE_MODELS = {
     background: false,
     tools: false,
     fastPromptMode: true,
+  },
+  // Overseas Dola Seedream models.
+  "dola-seedream-5-5": {
+    presets: ["1K", "1.5K", "2K"],
+    minPixels: 921600,
+    maxPixels: 4624220,
+    maxReferenceImages: 10,
+    sequential: false,
+    layers: true,
+    outputFormat: true,
+    background: true,
+    tools: false,
+    fastPromptMode: false,
+    rgba: true,
+    layerImages: 100,
+  },
+  "dola-seedream-5-0-pro": {
+    presets: ["1K", "1.5K", "2K"],
+    minPixels: 921600,
+    maxPixels: 4624220,
+    maxReferenceImages: 10,
+    sequential: false,
+    layers: true,
+    outputFormat: true,
+    background: true,
+    tools: false,
+    fastPromptMode: true,
+  },
+  "dola-seedream-5-0-flash": {
+    presets: ["1K", "1.5K", "2K"],
+    minPixels: 921600,
+    maxPixels: 4624220,
+    maxReferenceImages: 10,
+    sequential: false,
+    layers: true,
+    outputFormat: true,
+    background: true,
+    tools: false,
+    fastPromptMode: false,
+  },
+  "dola-seedream-5-0-lite": {
+    presets: ["2K", "3K", "4K"],
+    minPixels: 3686400,
+    maxPixels: 16777216,
+    maxReferenceImages: 14,
+    sequential: true,
+    layers: false,
+    outputFormat: true,
+    background: false,
+    tools: true,
+    fastPromptMode: false,
   },
 };
 const IMAGE_RESOLUTIONS = ["1K", "1.5K", "2K", "3K", "4K"];
@@ -466,17 +521,34 @@ function estimateTokens(seconds, resolution) {
 function videoInputRatio(model, resolution, content) {
   const video = hasVideo(content);
   const res = trimmed(resolution).toLowerCase();
-  if (model === "doubao-seedance-2-5-260628") {
-    if (res === "1080p") return video ? 7.0 / 10.7 : 11.7 / 10.7;
+  // 国内
+  if (model === "doubao-seedance-2-5") {
+    if (res === "1080p") return video ? 46 / 70 : 77 / 70;
+    if (res === "4k") return video ? 19 / 70 : 31 / 70;
     return video ? 42 / 70 : 1;
   }
-  if (model === "doubao-seedance-2-0-260128") {
+  if (model === "doubao-seedance-2-5-flash") return video ? 28 / 46 : 1;
+  if (model === "doubao-seedance-2-0") {
     if (res === "1080p") return video ? 31 / 46 : 51 / 46;
     if (res === "4k") return video ? 16 / 46 : 26 / 46;
     return video ? 28 / 46 : 1;
   }
-  if (model === "doubao-seedance-2-0-fast-260128") return video ? 22 / 37 : 1;
-  if (model === "doubao-seedance-2-0-mini-260615") return video ? 14 / 23 : 1;
+  if (model === "doubao-seedance-2-0-fast") return video ? 22 / 37 : 1;
+  if (model === "doubao-seedance-2-0-mini") return video ? 14 / 23 : 1;
+  // 海外
+  if (model === "dreamina-seedance-2-5") {
+    if (res === "1080p") return video ? 7.0 / 10.70 : 11.7 / 10.70;
+    if (res === "4k") return video ? 2.9 / 10.70 : 4.7 / 10.70;
+    return video ? 6.40 / 10.70 : 1;
+  }
+  if (model === "dreamina-seedance-2-5-flash") return video ? 4.3 / 7.0 : 1;
+  if (model === "dreamina-seedance-2-0") {
+    if (res === "1080p") return video ? 4.7 / 7.0  : 7.7 / 7.0 ;
+    if (res === "4k") return video ? 2.4 / 7.0  : 4.0 / 7.0 ;
+    return video ? 4.3 / 7.0 : 1;
+  }
+  if (model === "dreamina-seedance-2-0-fast") return video ? 3.3 / 5.6 : 1;
+  if (model === "dreamina-seedance-2-0-mini") return video ? 2.1 / 3.5 : 1;
   return 1;
 }
 
@@ -972,6 +1044,7 @@ export function extractUsage(ctx) {
   // matching their no-video tier.
   facts.video_input = hasVideo(metadata.content) ? "video" : "none";
   if (profile.audio) facts.generate_audio = metadata.generate_audio !== false;
+  if (profile.serviceTier) facts.service_tier = metadata.service_tier === undefined ? "default" : metadata.service_tier;
   return facts;
 }
 
