@@ -90,7 +90,7 @@ type DeleteAssetGroupRequest struct {
 
 type CreateVisualValidateSessionRequest struct {
 	BaseAssetRequest
-	CallbackURL string `json:"CallbackUrl" binding:"required"`
+	CallbackURL string `json:"CallbackURL" binding:"required"`
 }
 
 type GetVisualValidateResultRequest struct {
