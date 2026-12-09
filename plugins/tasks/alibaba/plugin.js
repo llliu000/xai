@@ -1,7 +1,8 @@
 // Protocol capabilities, not prices. Keep defaults and validation shared by
 // native requests, compatibility protocols, and submission billing facts.
 const WAN_MODELS = {
-  "happywan-preview": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
+  "happywan": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
+  "happywan-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
   "wan3.0-video": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
   "wan3.0-video-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
   "wan2.7-t2v": { kind: "t2v", resolutions: ["720P", "1080P"], defaultResolution: "1080P", maxDuration: 15 },
@@ -228,7 +229,8 @@ export const meta = {
   channelTypes: [17],
   // Literal metadata also supports the dashboard's static script preview.
   models: [
-    "happywan-preview",
+    "happywan",
+    "happywan-prime",
     "wan3.0-video",
     "wan3.0-video-prime",
     "wan2.7-t2v",
@@ -979,7 +981,8 @@ function convert(ctx) {
 function resolutionRatio(body) {
   const resolution = body.parameters.size ? videoSize(body.parameters.size).resolution : body.parameters.resolution;
   const ratios = {
-    "happywan-preview": { "480P": 1, "720P": 2, "1080P": 4 },
+    "happywan": { "480P": 1, "720P": 2, "1080P": 4 },
+    "happywan-prime": { "480P": 1, "720P": 2, "1080P": 4 },
     "wan3.0-video": { "480P": 1, "720P": 2, "1080P": 4 },
     "wan3.0-video-prime": { "480P": 1, "720P": 2, "1080P": 4 },
     "wan2.6-i2v": { "720P": 1, "1080P": 1 / 0.6 },
@@ -1231,7 +1234,7 @@ export function extractUsageOnComplete(task, taskResult, body) {
   const usage = (body && body.usage) || {};
   const facts = {};
   const model = modelKey(task && (task.upstreamModel || task.model));
-  if (model === "wan3.0-video" || model === "wan3.0-video-prime" || model === "happywan-preview" || (!model && usage.input_video_duration != null)) {
+  if (model === "wan3.0-video" || model === "wan3.0-video-prime" || model === "happywan"|| model === "happywan-prime" || (!model && usage.input_video_duration != null)) {
     const inputSeconds = usage.input_video_duration;
     const outputSeconds = usage.output_video_duration ?? usage.duration;
     // Partial Wan3 statistics cannot establish the total billable duration.
