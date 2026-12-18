@@ -348,7 +348,7 @@ func ListTaskPlugins(c *gin.Context) {
 			item.Remark = row.Remark
 			if message := runtimeErrors[key]; message != "" {
 				item.RuntimeStatus = "compile_failed"
-				item.RuntimeError = message
+				item.RuntimeError = common.PublicErrorText(message)
 			} else if runtimeMeta, ok := override[key]; ok {
 				item.Meta = runtimeMeta
 			} else if !row.Enabled {
@@ -374,7 +374,7 @@ func ListTaskPlugins(c *gin.Context) {
 				item.RuntimeStatus = "disabled"
 			} else if message := runtimeErrors[key]; message != "" {
 				item.RuntimeStatus = "compile_failed"
-				item.RuntimeError = message
+				item.RuntimeError = common.PublicErrorText(message)
 			}
 		}
 		if !hasFactory {
@@ -420,6 +420,10 @@ func GetTaskPluginRuntime(c *gin.Context) {
 	}
 	if lastRebuild.Status == "" {
 		lastRebuild.Status = "never"
+	}
+	lastRebuild.Error = common.PublicErrorText(lastRebuild.Error)
+	for key, detail := range pluginErrors {
+		pluginErrors[key] = common.PublicErrorText(detail)
 	}
 	lastRebuild.PluginErrorCount = len(pluginErrors)
 	if lastRebuild.Status == "success" && len(pluginErrors) > 0 {
