@@ -1,12 +1,19 @@
 // Protocol capabilities, not prices. Keep defaults and validation shared by
 // native requests, compatibility protocols, and submission billing facts.
 const WAN_MODELS = {
-  "happywan": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
-  "happywan-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 45 },
   "wan3.0-video": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
   "wan3.0-video-prime": { kind: "all", resolutions: ["480P", "720P", "1080P"], defaultResolution: "1080P", maxDuration: 30 },
   // https://help.aliyun.com/zh/model-studio/happywan-video-generation-api-reference
-  happywan: {
+  "happywan": {
+    kind: "all",
+    resolutions: ["480P", "720P", "1080P"],
+    defaultResolution: "1080P",
+    maxDuration: 45,
+    promptExtend: false,
+    lastFrameOnly: true,
+    media: { first_frame: 1, last_frame: 1, reference_image: 50, reference_video: 10, reference_audio: 10 },
+  },
+  "happywan-prime": {
     kind: "all",
     resolutions: ["480P", "720P", "1080P"],
     defaultResolution: "1080P",
@@ -1009,7 +1016,6 @@ function resolutionRatio(body) {
     "happywan-prime": { "480P": 1, "720P": 2, "1080P": 4 },
     "wan3.0-video": { "480P": 1, "720P": 2, "1080P": 4 },
     "wan3.0-video-prime": { "480P": 1, "720P": 2, "1080P": 4 },
-    happywan: { "480P": 1, "720P": 2, "1080P": 4 },
     "wan2.6-i2v": { "720P": 1, "1080P": 1 / 0.6 },
     "wan2.5-t2v-preview": { "480P": 1, "720P": 2, "1080P": 1 / 0.3 },
     "wan2.2-t2v-plus": { "480P": 1, "1080P": 5 },
