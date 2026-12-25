@@ -19,6 +19,7 @@ services:
     image: xai/new-api:1.0.0
     container_name: new-api
     restart: always
+    stop_grace_period: 3m
     command: --log-dir /app/logs
     ports:
       - "20260:3000"
