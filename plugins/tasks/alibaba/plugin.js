@@ -272,7 +272,6 @@ export const meta = {
     "happywan-prime",
     "wan3.0-video",
     "wan3.0-video-prime",
-    "happywan",
     "wan2.7-t2v",
     "wan2.7-t2v-2026-04-25",
     "wan2.7-t2v-2026-06-12",
